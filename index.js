@@ -46,10 +46,10 @@
  * validarEmail("fabricio@mail.gmail.com");  // false
  * validarEmail("fabricio@gma#il.com.py");   // false
  */
-function validarEmail(correo) {
-    const regex = /^[a-zA-Z0-9._%+-]+@(?:[a-zA-Z0-9-]+\.(?:com\.)?py|gmail\.com|outlook\.(?:es|com)|hotmail\.(?:es|com)|yahoo\.(?:es|com))$/i;
+const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@(?:[a-zA-Z0-9-]+\.(?:com\.)?py|gmail\.com|outlook\.(?:es|com)|hotmail\.(?:es|com)|yahoo\.(?:es|com))$/i;
 
-    return regex.test(correo);
+function validarEmail(correo) {
+    return typeof correo === "string" && EMAIL_REGEX.test(correo);
 }
 
 // ==========================================
@@ -71,7 +71,7 @@ const correos = [
     "fabricio@emprésa.com.py"
 ];
 
-// Ejecutar validación y mostrar resultados.
-correos.forEach(correo => {
+// Ejecutar la validación y mostrar los resultados.
+for (const correo of correos) {
     console.log(correo, validarEmail(correo));
-});
+}
