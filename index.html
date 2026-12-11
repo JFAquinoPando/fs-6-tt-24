@@ -1,18 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script src="./index.js"></script>
-    <style>
-        body{
-            background-color: #0A0A0A;
-            color: whitesmoke;
-        }
-    </style>
+    <title>Validador de correos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./index.js" defer></script>
 </head>
 <body>
-    <h1>Hola, mira la consola</h1>
+    <main>
+        <header>
+            <div class="header-copy">
+                <span class="eyebrow">Control de formato · .py y autorizados</span>
+                <h1>Validador de correos</h1>
+                <p class="subtitle">Comprobá direcciones con dominio .py, .com.py o proveedores habilitados y revisá el historial de validaciones.</p>
+            </div>
+            <div class="status-mark" aria-hidden="true">@</div>
+        </header>
+
+        <form class="validator" id="validator-form">
+            <label class="field-label" for="email-input">Dirección de correo electrónico</label>
+            <div class="validator-controls">
+                <input
+                    id="email-input"
+                    name="email"
+                    type="email"
+                    inputmode="email"
+                    placeholder="usuario@ejemplo.com.py"
+                    autocomplete="email"
+                    aria-describedby="email-error result-output"
+                >
+                <p id="email-error" class="error-message" role="alert" aria-live="polite"></p>
+                <button type="submit">Validar</button>
+            </div>
+        </form>
+
+        <section class="history" aria-labelledby="history-title">
+            <div class="history-toolbar">
+                <p class="history-count" id="history-count" aria-live="polite">0 validaciones</p>
+                <div class="history-actions">
+                    <label class="visually-hidden" for="history-search">Buscar en el historial</label>
+                    <input
+                        id="history-search"
+                        type="search"
+                        placeholder="Buscar correo…"
+                        class="history-search"
+                    >
+                    <label class="visually-hidden" for="history-filter">Filtrar historial</label>
+                    <select id="history-filter">
+                        <option value="all">Todas</option>
+                        <option value="valid">Válidas</option>
+                        <option value="invalid">Inválidas</option>
+                    </select>
+                    <button id="clear-history" type="button" disabled>Limpiar</button>
+                </div>
+                <div class="export-actions">
+                    <button id="export-json" type="button">Exportar JSON</button>
+                    <button id="export-csv" type="button">Exportar CSV</button>
+                </div>
+            </div>
+            <h2 class="visually-hidden" id="history-title">Historial de validaciones</h2>
+            <output id="result-output" aria-live="polite" aria-relevant="additions text"></output>
+        </section>
+    </main>
 </body>
 </html>
